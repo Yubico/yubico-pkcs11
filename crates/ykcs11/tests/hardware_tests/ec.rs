@@ -692,7 +692,7 @@ fn assert_ec_privkey_attributes(
 #[test]
 fn test_generated_eccp256() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_generate_eccp256: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping test_generate_eccp256: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();
@@ -727,7 +727,7 @@ fn test_generated_eccp256() {
 #[test]
 fn test_generated_eccp384() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_generate_eccp384: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping test_generate_eccp384: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();
@@ -761,7 +761,7 @@ fn test_generated_eccp384() {
 #[test]
 fn test_imported_eccp256() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_import_eccp256: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping test_import_eccp256: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();
@@ -803,7 +803,7 @@ fn test_imported_eccp256() {
 #[test]
 fn test_imported_eccp384() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_import_eccp384: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping test_import_eccp384: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();
@@ -845,7 +845,9 @@ fn test_imported_eccp384() {
 #[test]
 fn test_generate_eccp256_with_policy() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_generate_eccp256_with_policy: set {RUN_ENV_VAR}=1 to run");
+        eprintln!(
+            "skipping test_generate_eccp256_with_policy: set {SERIAL_ENV_VAR}=<serial> to run"
+        );
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();

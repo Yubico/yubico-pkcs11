@@ -62,8 +62,10 @@ PC/SC development libraries (and libudev on Linux), and libyubihsm. Configure
 pkg-config.
 
 Hooks do not enable hardware tests. Those require a dedicated disposable YubiKey
-and explicit `YKCS11_HW_TESTS=1`; they permanently erase its PIV keys and
-certificates.
+and explicit `YUBIKEY_SERIAL=<serial>`  and they permanently erase that device's PIV keys and
+certificates. If the variable is unset, or no connected YubiKey has that
+serial, the hardware tests are skipped rather than run against whichever
+device happens to be present.
 
 ## Versioning
 

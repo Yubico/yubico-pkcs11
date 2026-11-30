@@ -596,7 +596,7 @@ fn assert_mldsa_privkey_attributes(
 #[test]
 fn test_generated_mldsa() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_generated_mldsa: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping test_generated_mldsa: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();
@@ -650,7 +650,7 @@ fn test_generated_mldsa() {
 #[test]
 fn test_imported_mldsa() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_imported_mldsa: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping test_imported_mldsa: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();

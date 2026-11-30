@@ -20,19 +20,24 @@
 //!
 //! These tests require a real YubiKey plugged in and are destructive (they
 //! wipe the PIV application). They do **nothing** — no PC/SC access at all —
-//! unless explicitly opted into:
+//! unless `YUBIKEY_SERIAL` is set to a connected device's serial number
+//! (same convention as yubikit's own `device_tests`):
 //!
 //! ```sh
-//! YKCS11_HW_TESTS=1 cargo test -p ykcs11 --test hardware_tests
+//! YUBIKEY_SERIAL=12345678 cargo test -p ykcs11 --test hardware_tests
 //! ```
+//!
+//! If the variable is unset, or no connected YubiKey has that serial, every
+//! test below is skipped (not failed) rather than running against whichever
+//! device happens to be present -- only the non-hardware test suites run.
 //!
 //! # !!! WARNING !!!
 //!
-//! Running with `YKCS11_HW_TESTS=1` resets the PIV application on every
-//! YubiKey `C_GetSlotList` reports as present (via `C_InitToken`, the real
-//! "wipe and reinitialize" PKCS#11 call). Every PIV key and certificate on
-//! it is permanently destroyed. Only ever run this against a dedicated
-//! test/development YubiKey, never one holding keys you care about.
+//! Running against a matching YubiKey resets its PIV application (via
+//! `C_InitToken`, the real "wipe and reinitialize" PKCS#11 call). Every PIV
+//! key and certificate on it is permanently destroyed. Only ever point
+//! `YUBIKEY_SERIAL` at a dedicated test/development YubiKey, never one
+//! holding keys you care about.
 //!
 //! `cargo test` runs every test in a binary concurrently by default, and two
 //! tests racing to reset/open a session on the same physical device would
