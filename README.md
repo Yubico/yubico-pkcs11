@@ -65,7 +65,9 @@ Hooks do not enable hardware tests. Those require a dedicated disposable YubiKey
 and explicit `YUBIKEY_SERIAL=<serial>`  and they permanently erase that device's PIV keys and
 certificates. If the variable is unset, or no connected YubiKey has that
 serial, the hardware tests are skipped rather than run against whichever
-device happens to be present.
+device happens to be present. `resources/ykcs11/tests/opensc_ykcs11.sh` (the
+standalone `pkcs11-tool`/OpenSC integration script) follows the same
+convention: it requires `YUBIKEY_SERIAL` and skips itself the same way.
 
 ## Versioning
 
