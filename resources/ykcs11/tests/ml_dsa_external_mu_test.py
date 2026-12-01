@@ -55,13 +55,19 @@ What it does:
        caller), and verify_init enforces that the same way sign_init
        does.
 
+Set YUBIKEY_SERIAL to a connected YubiKey's serial number before running
+(same convention as the project's other hardware tests/scripts). If it's
+unset, or no connected YubiKey has that serial, this script skips itself
+rather than running against whichever device happens to be plugged in.
+
 Usage:
     cargo build -p ykcs11
-    python3 scripts/ml_dsa_external_mu_test.py [path/to/libykcs11.so]
+    YUBIKEY_SERIAL=12345678 python3 scripts/ml_dsa_external_mu_test.py [path/to/libykcs11.so]
 """
 
 import ctypes
 import hashlib
+import os
 import sys
 
 LIB_PATH = sys.argv[1] if len(sys.argv) > 1 else "target/debug/libykcs11.so"
@@ -121,6 +127,42 @@ class CK_SIGN_ADDITIONAL_CONTEXT(ctypes.Structure):
     ]
 
 
+class CK_VERSION(ctypes.Structure):
+    _fields_ = [
+        ("major", ctypes.c_ubyte),
+        ("minor", ctypes.c_ubyte),
+    ]
+
+
+class CK_TOKEN_INFO(ctypes.Structure):
+    """Only `serialNumber` is actually used (to resolve YUBIKEY_SERIAL to a
+    slot), but every field must still be declared in the right order --
+    C_GetTokenInfo writes into this struct's exact memory layout, so a
+    partial/reordered definition would corrupt or misread later fields.
+    """
+
+    _fields_ = [
+        ("label", ctypes.c_char * 32),
+        ("manufacturerID", ctypes.c_char * 32),
+        ("model", ctypes.c_char * 16),
+        ("serialNumber", ctypes.c_char * 16),
+        ("flags", CK_ULONG),
+        ("ulMaxSessionCount", CK_ULONG),
+        ("ulSessionCount", CK_ULONG),
+        ("ulMaxRwSessionCount", CK_ULONG),
+        ("ulRwSessionCount", CK_ULONG),
+        ("ulMaxPinLen", CK_ULONG),
+        ("ulMinPinLen", CK_ULONG),
+        ("ulTotalPublicMemory", CK_ULONG),
+        ("ulFreePublicMemory", CK_ULONG),
+        ("ulTotalPrivateMemory", CK_ULONG),
+        ("ulFreePrivateMemory", CK_ULONG),
+        ("hardwareVersion", CK_VERSION),
+        ("firmwareVersion", CK_VERSION),
+        ("utcTime", ctypes.c_char * 16),
+    ]
+
+
 def ml_dsa_mu(public_key: bytes, context: bytes, message: bytes) -> bytes:
     """FIPS 204 Algorithm 7's message representative -- identical formula to
     yubikit::__internal::padding::ml_dsa_mu, reimplemented here in pure
@@ -170,6 +212,14 @@ def get_attribute(lib, h_session: int, h_object: int, attr_type: int, length: in
 
 
 def main() -> None:
+    yubikey_serial = os.environ.get("YUBIKEY_SERIAL")
+    if not yubikey_serial:
+        print(
+            "YUBIKEY_SERIAL is not set -- skipping (point it at a dedicated "
+            "test YubiKey's serial number to run this script)."
+        )
+        return
+
     lib = ctypes.CDLL(LIB_PATH)
 
     lib.C_Initialize.argtypes = [ctypes.c_void_p]
@@ -178,6 +228,8 @@ def main() -> None:
     lib.C_Finalize.restype = CK_RV
     lib.C_GetSlotList.argtypes = [CK_BBOOL, ctypes.POINTER(CK_SLOT_ID), ctypes.POINTER(CK_ULONG)]
     lib.C_GetSlotList.restype = CK_RV
+    lib.C_GetTokenInfo.argtypes = [CK_SLOT_ID, ctypes.POINTER(CK_TOKEN_INFO)]
+    lib.C_GetTokenInfo.restype = CK_RV
     lib.C_OpenSession.argtypes = [
         CK_SLOT_ID, CK_FLAGS, ctypes.c_void_p, ctypes.c_void_p, ctypes.POINTER(CK_SESSION_HANDLE)
     ]
@@ -219,11 +271,21 @@ def main() -> None:
 
     count = CK_ULONG(0)
     check(lib.C_GetSlotList(1, None, ctypes.byref(count)), "C_GetSlotList (count)")
-    if count.value == 0:
-        raise SystemExit("no YubiKey detected -- plug one in first")
     slots = (CK_SLOT_ID * count.value)()
     check(lib.C_GetSlotList(1, slots, ctypes.byref(count)), "C_GetSlotList (fill)")
-    slot_id = slots[0]
+
+    slot_id = None
+    for candidate in slots:
+        info = CK_TOKEN_INFO()
+        check(lib.C_GetTokenInfo(candidate, ctypes.byref(info)), "C_GetTokenInfo")
+        if info.serialNumber.rstrip(b" ").decode("ascii", "replace") == yubikey_serial:
+            slot_id = candidate
+            break
+
+    if slot_id is None:
+        print(f"No YubiKey with serial {yubikey_serial} found -- skipping.")
+        check(lib.C_Finalize(None), "C_Finalize")
+        return
 
     h_session = CK_SESSION_HANDLE(0)
     check(lib.C_OpenSession(slot_id, 0x00000006, None, None, ctypes.byref(h_session)), "C_OpenSession")

@@ -66,8 +66,10 @@ and explicit `YUBIKEY_SERIAL=<serial>`  and they permanently erase that device's
 certificates. If the variable is unset, or no connected YubiKey has that
 serial, the hardware tests are skipped rather than run against whichever
 device happens to be present. `resources/ykcs11/tests/opensc_ykcs11.sh` (the
-standalone `pkcs11-tool`/OpenSC integration script) follows the same
-convention: it requires `YUBIKEY_SERIAL` and skips itself the same way.
+standalone `pkcs11-tool`/OpenSC integration script) and the manual ctypes
+scripts (`ml_kem_roundtrip.py`,
+`ml_dsa_external_mu_test.py`) follow the same convention: each requires
+`YUBIKEY_SERIAL` and skips itself the same way.
 
 ## Versioning
 
