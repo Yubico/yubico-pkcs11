@@ -72,7 +72,7 @@ fn find_objects(
 #[test]
 fn test_find_objects() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_find_objects: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping test_find_objects: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();

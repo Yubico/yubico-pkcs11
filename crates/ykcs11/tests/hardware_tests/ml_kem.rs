@@ -414,7 +414,7 @@ fn assert_mlkem_privkey_attributes(
 #[test]
 fn test_generated_mlkem() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_generated_mlkem: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping test_generated_mlkem: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();
@@ -467,7 +467,7 @@ fn test_generated_mlkem() {
 #[test]
 fn test_imported_mlkem() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_imported_mlkem: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping test_imported_mlkem: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();

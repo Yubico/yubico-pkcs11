@@ -316,7 +316,7 @@ fn assert_ed25519_privkey_attributes(session: CK_SESSION_HANDLE, privkey: CK_OBJ
 #[test]
 fn test_generated_ed25519() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_generated_ed25519: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping test_generated_ed25519: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();
@@ -346,7 +346,7 @@ fn test_generated_ed25519() {
 #[test]
 fn test_imported_ed25519() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_imported_ed25519: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping test_imported_ed25519: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();
@@ -380,7 +380,7 @@ fn test_imported_ed25519() {
 #[test]
 fn test_key_attributes_ed25519() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_key_attributes_ed25519: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping test_key_attributes_ed25519: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();

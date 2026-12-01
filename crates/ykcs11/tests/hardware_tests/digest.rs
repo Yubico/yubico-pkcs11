@@ -63,7 +63,7 @@ fn hex_decode(hex: &str) -> Vec<u8> {
 #[test]
 fn test_digest() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_digest: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping test_digest: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();

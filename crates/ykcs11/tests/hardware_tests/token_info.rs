@@ -353,7 +353,7 @@ fn assert_lib_info(info: &CK_INFO, cryptoki_major: u8, cryptoki_minor: u8) {
 fn test_token_info() {
     if !hardware_tests_enabled() {
         eprintln!(
-            "skipping hardware_token_info: set {RUN_ENV_VAR}=1 to run \
+            "skipping hardware_token_info: set {SERIAL_ENV_VAR}=<serial> to run \
              (destructive -- see this crate's module doc comment)"
         );
         return;
@@ -417,7 +417,9 @@ fn test_token_info() {
 #[test]
 fn test_mechanism_list() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping hardware_mechanism_list_and_info: set {RUN_ENV_VAR}=1 to run");
+        eprintln!(
+            "skipping hardware_mechanism_list_and_info: set {SERIAL_ENV_VAR}=<serial> to run"
+        );
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();

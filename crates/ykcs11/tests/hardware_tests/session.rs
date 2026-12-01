@@ -40,7 +40,7 @@ fn session_state(session: CK_SESSION_HANDLE) -> CK_STATE {
 #[test]
 fn test_session() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping hardware_session: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping hardware_session: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();
@@ -81,7 +81,7 @@ fn test_session() {
 #[test]
 fn test_login() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_login: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping test_login: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();
@@ -135,7 +135,7 @@ fn test_login() {
 #[test]
 fn test_login_order() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_login_order: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping test_login_order: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();
@@ -177,7 +177,7 @@ fn test_login_order() {
 #[test]
 fn test_multiple_sessions() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_multiple_sessions: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping test_multiple_sessions: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();
@@ -274,7 +274,7 @@ fn test_multiple_sessions() {
 #[test]
 fn test_max_multiple_sessions() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_max_multiple_sessions: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping test_max_multiple_sessions: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();

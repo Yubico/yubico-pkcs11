@@ -1925,7 +1925,7 @@ fn rsa_encrypt_decrypt_oaep(
 #[test]
 fn test_generated_rsakeys() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_generate_rsakeys: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping test_generate_rsakeys: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();
@@ -1963,7 +1963,7 @@ fn test_generated_rsakeys() {
 #[test]
 fn test_imported_rsakeys() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_import_rsakeys: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping test_import_rsakeys: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();
@@ -2076,7 +2076,7 @@ fn test_imported_rsakeys() {
 #[test]
 fn test_import_rsa_with_policy() {
     if !hardware_tests_enabled() {
-        eprintln!("skipping test_import_rsa_with_policy: set {RUN_ENV_VAR}=1 to run");
+        eprintln!("skipping test_import_rsa_with_policy: set {SERIAL_ENV_VAR}=<serial> to run");
         return;
     }
     let _guard = HARDWARE_LOCK.lock().unwrap();
