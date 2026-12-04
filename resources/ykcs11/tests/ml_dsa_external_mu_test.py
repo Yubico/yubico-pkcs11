@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """End-to-end test of ykcs11's CKM_ML_DSA_EXTERNAL_MU mechanism, using raw
 ctypes calls against the compiled library (same approach as
-ml_kem_roundtrip.py -- see that script's own module docstring for why
+ml_kem_test.py -- see that script's own module docstring for why
 ctypes rather than python-pkcs11/pkcs11-provider: this mechanism is recent
 enough -- PKCS#11 3.3, OASIS identifier database commit 6edf334 -- that
 neither has a code path for it yet).
@@ -328,7 +328,7 @@ def main() -> None:
         # ctx_buf must be a named local, not an inline temporary -- ctypes
         # doesn't keep a pValue/pContext target alive just because a raw
         # pointer references it (see make_template's own doc comment in
-        # ml_kem_roundtrip.py for the full explanation of this pitfall).
+        # ml_kem_test.py for the full explanation of this pitfall).
         ctx_buf = ctypes.create_string_buffer(ctx, len(ctx)) if ctx else None
         additional_context = CK_SIGN_ADDITIONAL_CONTEXT(
             hedgeVariant=CKH_HEDGE_PREFERRED,
